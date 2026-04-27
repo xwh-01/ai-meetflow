@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 2%, rgba(13, 148, 136, 0.17) 0%, rgba(13, 148, 136, 0) 35%),
+    radial-gradient(circle at 92% 0%, rgba(255, 159, 122, 0.2) 0%, rgba(255, 159, 122, 0) 28%),
+    linear-gradient(180deg, #f7fbfd 0%, #ebf2f5 55%, #e7eef3 100%);
+  color: #0f172a;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), "Segoe UI", sans-serif;
+}
+
+.panel-glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.badge-source {
+  @apply inline-flex items-center rounded-full border border-slate-300 bg-white/70 px-2 py-0.5 text-xs font-semibold text-slate-600;
+}

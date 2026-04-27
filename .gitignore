@@ -1,0 +1,21 @@
+.next
+node_modules
+.env
+.env.local
+dist
+coverage
+
+# Prisma / SQLite
+prisma/dev.db
+prisma/dev.db-journal
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local demo audio
+test/*.wav
+test/*.mp3
+test/*.m4a

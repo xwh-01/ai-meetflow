@@ -1,0 +1,73 @@
+﻿<svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="900" fill="#F8FAFC"/>
+  <rect x="32" y="32" width="1336" height="836" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <text x="80" y="96" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="34" font-weight="700">MeetFlow 系统架构图</text>
+  <text x="80" y="132" fill="#475569" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="18">面向比赛演示的 AI 会议助手：输入、分析、人工确认、执行闭环、归档导出</text>
+
+  <rect x="80" y="190" width="300" height="240" rx="24" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="110" y="238" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="24" font-weight="700">浏览器端 / 演示界面</text>
+  <text x="110" y="282" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• 首页：文本输入 / 音频上传</text>
+  <text x="110" y="316" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• 结果页：摘要、决策、任务</text>
+  <text x="110" y="350" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• 详情页：人工修正与执行管理</text>
+  <text x="110" y="384" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• 历史会议 / 历史待办 / 完成归档</text>
+
+  <rect x="470" y="190" width="460" height="240" rx="24" fill="#EFF6FF" stroke="#7DD3FC" stroke-width="2"/>
+  <text x="500" y="238" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="24" font-weight="700">Next.js API Routes</text>
+  <rect x="500" y="270" width="180" height="54" rx="16" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="525" y="304" fill="#0F172A" font-family="Consolas, Segoe UI, Arial" font-size="16">POST /api/meetings</text>
+  <rect x="710" y="270" width="190" height="54" rx="16" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="730" y="304" fill="#0F172A" font-family="Consolas, Segoe UI, Arial" font-size="16">POST /api/transcribe</text>
+  <rect x="500" y="344" width="180" height="54" rx="16" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="516" y="378" fill="#0F172A" font-family="Consolas, Segoe UI, Arial" font-size="15">PATCH /api/meetings/[id]</text>
+  <rect x="710" y="344" width="190" height="54" rx="16" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="720" y="378" fill="#0F172A" font-family="Consolas, Segoe UI, Arial" font-size="15">决策 / 任务管理接口</text>
+
+  <rect x="470" y="490" width="460" height="150" rx="24" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="500" y="536" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="24" font-weight="700">服务层与稳定性控制</text>
+  <text x="500" y="576" fill="#166534" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• Prompt 模板 + 严格 JSON Schema</text>
+  <text x="500" y="608" fill="#166534" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• JSON 提取 / 修复 / 重试</text>
+  <text x="500" y="640" fill="#166534" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• 中文会议场景下的输出规范化</text>
+
+  <rect x="470" y="690" width="280" height="120" rx="24" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="500" y="736" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="24" font-weight="700">数据访问层</text>
+  <text x="500" y="772" fill="#9A3412" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">meeting-store.ts + Prisma Client</text>
+
+  <rect x="810" y="690" width="240" height="120" rx="24" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
+  <text x="840" y="736" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="24" font-weight="700">SQLite</text>
+  <text x="840" y="772" fill="#92400E" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">会议、决策、任务、归档</text>
+
+  <rect x="1060" y="190" width="250" height="290" rx="24" fill="#FDF4FF" stroke="#D8B4FE" stroke-width="2"/>
+  <text x="1090" y="238" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="24" font-weight="700">外部 AI 能力</text>
+  <rect x="1090" y="278" width="190" height="72" rx="18" fill="#FFFFFF" stroke="#E9D5FF"/>
+  <text x="1130" y="309" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="18" font-weight="600">DeepSeek</text>
+  <text x="1120" y="336" fill="#6B21A8" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="15">结构化会议分析</text>
+  <rect x="1090" y="374" width="190" height="72" rx="18" fill="#FFFFFF" stroke="#E9D5FF"/>
+  <text x="1125" y="405" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="18" font-weight="600">豆包语音</text>
+  <text x="1120" y="432" fill="#6B21A8" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="15">音频转写 Transcript</text>
+
+  <line x1="380" y1="308" x2="470" y2="308" stroke="#0F766E" stroke-width="4"/>
+  <polygon points="470,308 454,300 454,316" fill="#0F766E"/>
+
+  <line x1="700" y1="430" x2="700" y2="490" stroke="#16A34A" stroke-width="4"/>
+  <polygon points="700,490 692,474 708,474" fill="#16A34A"/>
+
+  <line x1="930" y1="308" x2="1060" y2="308" stroke="#7C3AED" stroke-width="4"/>
+  <polygon points="1060,308 1044,300 1044,316" fill="#7C3AED"/>
+
+  <line x1="930" y1="382" x2="1060" y2="382" stroke="#7C3AED" stroke-width="4"/>
+  <polygon points="1060,382 1044,374 1044,390" fill="#7C3AED"/>
+
+  <line x1="610" y1="640" x2="610" y2="690" stroke="#EA580C" stroke-width="4"/>
+  <polygon points="610,690 602,674 618,674" fill="#EA580C"/>
+
+  <line x1="750" y1="750" x2="810" y2="750" stroke="#D97706" stroke-width="4"/>
+  <polygon points="810,750 794,742 794,758" fill="#D97706"/>
+
+  <line x1="930" y1="750" x2="930" y2="430" stroke="#64748B" stroke-width="3" stroke-dasharray="10 10"/>
+  <polygon points="930,430 922,446 938,446" fill="#64748B"/>
+  <text x="948" y="602" fill="#475569" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="15">查询 / 持久化 / 导出</text>
+
+  <text x="98" y="466" fill="#64748B" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">用户在浏览器中完成输入、修正、查看历史、管理任务和导出</text>
+  <text x="470" y="844" fill="#475569" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">核心设计重点：结构化输出稳定、人工修正可控、任务闭环可追踪、Demo 现场易演示</text>
+</svg>

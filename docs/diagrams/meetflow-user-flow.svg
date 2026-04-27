@@ -1,0 +1,100 @@
+﻿<svg width="1500" height="760" viewBox="0 0 1500 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1500" height="760" fill="#F8FAFC"/>
+  <rect x="28" y="28" width="1444" height="704" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <text x="72" y="92" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="34" font-weight="700">MeetFlow 用户流程图</text>
+  <text x="72" y="128" fill="#475569" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="18">从会议输入到任务执行闭环：不是一次性总结，而是持续推进执行</text>
+
+  <defs>
+    <filter id="shadow" x="0" y="0" width="2000" height="1200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="200" width="160" height="150" rx="24" fill="#ECFEFF" stroke="#67E8F9" stroke-width="2"/>
+    <circle cx="112" cy="240" r="22" fill="#0F766E"/>
+    <text x="106" y="247" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">1</text>
+    <text x="112" y="288" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="22" font-weight="700">输入会议内容</text>
+    <text x="112" y="324" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">文本粘贴或音频上传</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="262" y="200" width="160" height="150" rx="24" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+    <circle cx="302" cy="240" r="22" fill="#16A34A"/>
+    <text x="296" y="247" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">2</text>
+    <text x="302" y="288" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="22" font-weight="700">音频转写</text>
+    <text x="302" y="324" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">可选步骤，得到 Transcript</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="452" y="200" width="180" height="150" rx="24" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+    <circle cx="492" cy="240" r="22" fill="#2563EB"/>
+    <text x="486" y="247" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">3</text>
+    <text x="492" y="288" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="22" font-weight="700">AI 结构化生成</text>
+    <text x="492" y="324" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">标题 / 摘要 / 决策 / 任务</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="662" y="200" width="160" height="150" rx="24" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+    <circle cx="702" cy="240" r="22" fill="#EA580C"/>
+    <text x="696" y="247" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">4</text>
+    <text x="702" y="288" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="22" font-weight="700">写入数据库</text>
+    <text x="702" y="324" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">会议、决策、任务持久化</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="852" y="200" width="180" height="150" rx="24" fill="#FDF4FF" stroke="#D8B4FE" stroke-width="2"/>
+    <circle cx="892" cy="240" r="22" fill="#9333EA"/>
+    <text x="886" y="247" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">5</text>
+    <text x="892" y="288" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="22" font-weight="700">人工修正确认</text>
+    <text x="892" y="324" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">标题、摘要、决策、任务</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1062" y="200" width="170" height="150" rx="24" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <circle cx="1102" cy="240" r="22" fill="#475569"/>
+    <text x="1096" y="247" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">6</text>
+    <text x="1102" y="288" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="22" font-weight="700">进入执行系统</text>
+    <text x="1102" y="324" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">历史待办 / 状态管理</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1262" y="200" width="170" height="150" rx="24" fill="#ECFCCB" stroke="#BEF264" stroke-width="2"/>
+    <circle cx="1302" cy="240" r="22" fill="#65A30D"/>
+    <text x="1296" y="247" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">7</text>
+    <text x="1302" y="288" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="22" font-weight="700">完成与归档</text>
+    <text x="1302" y="324" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">按会议分组沉淀成果</text>
+  </g>
+
+  <line x1="232" y1="275" x2="262" y2="275" stroke="#64748B" stroke-width="4"/>
+  <polygon points="262,275 246,267 246,283" fill="#64748B"/>
+  <line x1="422" y1="275" x2="452" y2="275" stroke="#64748B" stroke-width="4"/>
+  <polygon points="452,275 436,267 436,283" fill="#64748B"/>
+  <line x1="632" y1="275" x2="662" y2="275" stroke="#64748B" stroke-width="4"/>
+  <polygon points="662,275 646,267 646,283" fill="#64748B"/>
+  <line x1="822" y1="275" x2="852" y2="275" stroke="#64748B" stroke-width="4"/>
+  <polygon points="852,275 836,267 836,283" fill="#64748B"/>
+  <line x1="1032" y1="275" x2="1062" y2="275" stroke="#64748B" stroke-width="4"/>
+  <polygon points="1062,275 1046,267 1046,283" fill="#64748B"/>
+  <line x1="1232" y1="275" x2="1262" y2="275" stroke="#64748B" stroke-width="4"/>
+  <polygon points="1262,275 1246,267 1246,283" fill="#64748B"/>
+
+  <rect x="290" y="450" width="920" height="180" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="10 10"/>
+  <text x="334" y="500" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="26" font-weight="700">执行闭环逻辑</text>
+  <text x="334" y="542" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="18">• 会议生成的行动项不会停留在“展示页”，而是进入历史待办页继续推进</text>
+  <text x="334" y="580" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="18">• 用户可以修改状态、优先级、负责人和备注，体现 AI + 人工协同</text>
+  <text x="334" y="618" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="18">• 任务完成后自动进入归档页，形成“会议结论 -> 执行跟进 -> 完成沉淀”的完整产品闭环</text>
+
+  <path d="M1147 350 C1147 410, 980 410, 980 450" stroke="#0F766E" stroke-width="4" fill="none"/>
+  <polygon points="980,450 972,434 988,434" fill="#0F766E"/>
+  <text x="1002" y="428" fill="#0F766E" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">会议不是一次性总结</text>
+
+  <rect x="1180" y="450" width="252" height="180" rx="28" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1214" y="500" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="24" font-weight="700">展示输出</text>
+  <text x="1214" y="542" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• 历史会议回看</text>
+  <text x="1214" y="576" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• Markdown / JSON 导出</text>
+  <text x="1214" y="610" fill="#334155" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="17">• 闭环成果答辩展示</text>
+
+  <text x="72" y="684" fill="#475569" font-family="Segoe UI, Microsoft YaHei, Arial" font-size="16">推荐答辩讲法：先演示输入与 AI 生成，再强调人工确认，最后展示待办推进和已完成归档，突出“效率提升 + 执行闭环”。</text>
+</svg>
