@@ -1,6 +1,6 @@
 import type { MeetingAnalysisResult } from "@/types/meeting";
 
-export interface DemoMeetingExample {
+export interface SampleMeetingExample {
   id: string;
   title: string;
   description: string;
@@ -8,7 +8,7 @@ export interface DemoMeetingExample {
   analysis: MeetingAnalysisResult;
 }
 
-export const demoMeetingExamples: DemoMeetingExample[] = [
+export const sampleMeetingExamples: SampleMeetingExample[] = [
   {
     id: "weekly-project-sync",
     title: "项目周会",
@@ -147,6 +147,6 @@ export const demoMeetingExamples: DemoMeetingExample[] = [
   }
 ];
 
-export function getDemoMeetingExampleById(exampleId: string): DemoMeetingExample | undefined {
-  return demoMeetingExamples.find((example) => example.id === exampleId);
+export function getSampleMeetingExampleById(sampleId: string): SampleMeetingExample | undefined {
+  return sampleMeetingExamples.find((example) => example.id === sampleId);
 }

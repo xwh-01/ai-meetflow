@@ -11,7 +11,7 @@ import {
   MAX_AUDIO_FILE_BYTES,
   validateAudioFile
 } from "@/lib/audio-upload";
-import { demoMeetingExamples } from "@/lib/demo-meeting-examples";
+import { sampleMeetingExamples } from "@/lib/sample-meeting-examples";
 import type {
   ApiErrorResponseBody,
   CreateMeetingRequestBody,
@@ -30,15 +30,15 @@ export default function MeetingInputForm() {
   const [audioSuccess, setAudioSuccess] = useState("");
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [generatingDemoExampleId, setGeneratingDemoExampleId] = useState<string | null>(null);
+  const [creatingSampleId, setCreatingSampleId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [result, setResult] = useState<MeetingRecord | null>(null);
 
-  const isGeneratingDemo = generatingDemoExampleId !== null;
-  const canSubmit = !isSubmitting && !isTranscribing && !isGeneratingDemo && transcript.trim().length >= 20;
-  const canTranscribe = audioFile !== null && !isTranscribing && !isSubmitting && !isGeneratingDemo;
+  const isCreatingSample = creatingSampleId !== null;
+  const canSubmit = !isSubmitting && !isTranscribing && !isCreatingSample && transcript.trim().length >= 20;
+  const canTranscribe = audioFile !== null && !isTranscribing && !isSubmitting && !isCreatingSample;
 
-  function handleFillDemoTranscript(transcriptText: string) {
+  function handleFillSampleTranscript(transcriptText: string) {
     setTranscript(transcriptText);
     setError("");
     setResult(null);
@@ -99,13 +99,13 @@ export default function MeetingInputForm() {
     }
   }
 
-  async function handleGenerateDemoMeeting(exampleId: string) {
-    const example = demoMeetingExamples.find((item) => item.id === exampleId);
-    if (!example || isSubmitting || isTranscribing || isGeneratingDemo) {
+  async function handleCreateSampleMeeting(sampleId: string) {
+    const example = sampleMeetingExamples.find((item) => item.id === sampleId);
+    if (!example || isSubmitting || isTranscribing || isCreatingSample) {
       return;
     }
 
-    setGeneratingDemoExampleId(exampleId);
+    setCreatingSampleId(sampleId);
     setTranscript(example.transcript);
     setError("");
     setResult(null);
@@ -113,12 +113,12 @@ export default function MeetingInputForm() {
     setAudioSuccess("");
 
     try {
-      const response = await fetch("/api/meetings/demo", {
+      const response = await fetch("/api/meetings/sample", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ exampleId })
+        body: JSON.stringify({ sampleId })
       });
 
       const payload = (await response.json().catch(() => null)) as
@@ -137,7 +137,7 @@ export default function MeetingInputForm() {
     } catch {
       setError("创建样例会议时出现异常，请稍后重试。");
     } finally {
-      setGeneratingDemoExampleId(null);
+      setCreatingSampleId(null);
     }
   }
 
@@ -294,31 +294,31 @@ export default function MeetingInputForm() {
             </div>
 
             <div className="mt-4 grid gap-3 md:grid-cols-3">
-              {demoMeetingExamples.map((example) => (
+              {sampleMeetingExamples.map((example) => (
                 <article key={example.id} className="rounded-2xl border border-slate-200 bg-white p-4">
                   <p className="text-sm font-semibold text-slate-900">{example.title}</p>
                   <p className="mt-1 text-sm leading-6 text-slate-600">{example.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => handleFillDemoTranscript(example.transcript)}
-                      disabled={isSubmitting || isTranscribing || isGeneratingDemo}
+                      onClick={() => handleFillSampleTranscript(example.transcript)}
+                      disabled={isSubmitting || isTranscribing || isCreatingSample}
                       className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-meetflow-teal hover:text-meetflow-teal disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400"
                     >
                       填充文本
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleGenerateDemoMeeting(example.id)}
-                      disabled={isSubmitting || isTranscribing || isGeneratingDemo}
+                      onClick={() => handleCreateSampleMeeting(example.id)}
+                      disabled={isSubmitting || isTranscribing || isCreatingSample}
                       className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-400"
                     >
-                      {generatingDemoExampleId === example.id ? (
+                      {creatingSampleId === example.id ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       ) : (
                         <ShieldCheck className="h-3.5 w-3.5" />
                       )}
-                      {generatingDemoExampleId === example.id ? "创建中" : "创建样例"}
+                      {creatingSampleId === example.id ? "创建中" : "创建样例"}
                     </button>
                   </div>
                 </article>

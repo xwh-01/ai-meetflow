@@ -14,7 +14,7 @@ import {
   Sparkles
 } from "lucide-react";
 
-import DemoExperiencePanel from "@/components/demo-experience-panel";
+import SampleExperiencePanel from "@/components/sample-experience-panel";
 import ExecutionLoopPreview from "@/components/execution-loop-preview";
 import SystemStatusPanel from "@/components/system-status-panel";
 import { countCompletedActionItems, listOpenExecutionTasks } from "@/lib/meeting-store";
@@ -154,7 +154,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <DemoExperiencePanel />
+      <SampleExperiencePanel />
 
       <SystemStatusPanel />
 

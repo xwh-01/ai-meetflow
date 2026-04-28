@@ -164,6 +164,17 @@ DOUBAO_SPEECH_UID="meetflow-user"
 - `DOUBAO_SPEECH_ACCESS_KEY`：旧版控制台需要时再填写；如果你使用新版控制台，可以留空
 - `DATABASE_URL`：本地 SQLite 数据库地址，保持默认即可
 
+## 密钥安全
+
+- 不要提交 `.env`、`.env.local` 或任何包含真实密钥的环境变量文件
+- 仓库只保留 `.env.example`，真实 `DEEPSEEK_API_KEY` 和豆包语音密钥只放在本地 `.env`
+- `.gitignore` 已默认忽略 `.env`、`.env.*`、本地 SQLite 数据库和构建产物
+- 提交前可以运行下面的命令检查是否误提交了常见密钥格式：
+
+```bash
+git grep -n -E "sk-[A-Za-z0-9_-]{20,}|DEEPSEEK_API_KEY=\"sk-|DOUBAO_SPEECH_API_KEY=\"[A-Za-z0-9]|DOUBAO_SPEECH_ACCESS_KEY=\"[A-Za-z0-9]"
+```
+
 ## 启动方式
 
 ### 1. 安装依赖
@@ -195,6 +206,15 @@ npm run dev
 ```text
 http://localhost:3000
 ```
+
+## 首次运行检查清单
+
+- `npm install` 已完成
+- `.env` 已从 `.env.example` 复制出来
+- `DATABASE_URL` 保持 `file:./dev.db`
+- 已执行 `npx prisma migrate dev --name init`
+- 没有 DeepSeek Key 时仍可使用“创建样例”体验完整流程
+- 没有豆包语音 Key 时只影响音频转写，不影响文本会议分析和样例创建
 
 ## 使用建议
 

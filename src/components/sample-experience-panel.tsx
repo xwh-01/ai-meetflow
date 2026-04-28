@@ -12,7 +12,7 @@ import {
   Sparkles
 } from "lucide-react";
 
-import { demoMeetingExamples } from "@/lib/demo-meeting-examples";
+import { sampleMeetingExamples } from "@/lib/sample-meeting-examples";
 import type {
   ApiErrorResponseBody,
   CreateMeetingResponseBody
@@ -25,16 +25,16 @@ const experienceSteps = [
   "回到新建会议页查看会前复盘"
 ];
 
-export default function DemoExperiencePanel() {
+export default function SampleExperiencePanel() {
   const router = useRouter();
-  const [selectedExampleId, setSelectedExampleId] = useState(demoMeetingExamples[0]?.id ?? "");
+  const [selectedSampleId, setSelectedSampleId] = useState(sampleMeetingExamples[0]?.id ?? "");
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState("");
 
-  const selectedExample = demoMeetingExamples.find((example) => example.id === selectedExampleId) ?? demoMeetingExamples[0];
+  const selectedSample = sampleMeetingExamples.find((example) => example.id === selectedSampleId) ?? sampleMeetingExamples[0];
 
-  async function handleGenerateDemoMeeting() {
-    if (!selectedExample || isGenerating) {
+  async function handleCreateSampleMeeting() {
+    if (!selectedSample || isGenerating) {
       return;
     }
 
@@ -42,12 +42,12 @@ export default function DemoExperiencePanel() {
     setError("");
 
     try {
-      const response = await fetch("/api/meetings/demo", {
+      const response = await fetch("/api/meetings/sample", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ exampleId: selectedExample.id })
+        body: JSON.stringify({ sampleId: selectedSample.id })
       });
 
       const payload = (await response.json().catch(() => null)) as
@@ -121,15 +121,15 @@ export default function DemoExperiencePanel() {
           </div>
 
           <div className="mt-5 grid gap-3 md:grid-cols-3">
-            {demoMeetingExamples.map((example) => {
-              const isSelected = selectedExampleId === example.id;
+            {sampleMeetingExamples.map((example) => {
+              const isSelected = selectedSampleId === example.id;
 
               return (
                 <button
                   key={example.id}
                   type="button"
                   onClick={() => {
-                    setSelectedExampleId(example.id);
+                    setSelectedSampleId(example.id);
                     setError("");
                   }}
                   className={`rounded-2xl border p-4 text-left transition ${
@@ -156,12 +156,12 @@ export default function DemoExperiencePanel() {
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
             <p className="max-w-xl text-sm leading-6 text-slate-500">
-              当前场景：<span className="font-semibold text-slate-800">{selectedExample?.title ?? "默认样例"}</span>。点击后会跳转到会议详情页继续查看可信分析、风险提示和人工修正。
+              当前场景：<span className="font-semibold text-slate-800">{selectedSample?.title ?? "默认样例"}</span>。点击后会跳转到会议详情页继续查看可信分析、风险提示和人工修正。
             </p>
             <button
               type="button"
-              onClick={handleGenerateDemoMeeting}
-              disabled={isGenerating || !selectedExample}
+              onClick={handleCreateSampleMeeting}
+              disabled={isGenerating || !selectedSample}
               className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-400"
             >
               {isGenerating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}

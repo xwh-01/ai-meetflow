@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { getDemoMeetingExampleById } from "@/lib/demo-meeting-examples";
+import { getSampleMeetingExampleById } from "@/lib/sample-meeting-examples";
 import { toMeetingRecord } from "@/lib/meeting-record";
 import { createMeetingRecord } from "@/lib/meeting-store";
 import type {
@@ -12,15 +12,15 @@ import type {
 
 export const runtime = "nodejs";
 
-const createDemoMeetingRequestSchema = z.object({
-  exampleId: z.string().trim().min(1)
+const createSampleMeetingRequestSchema = z.object({
+  sampleId: z.string().trim().min(1)
 });
 
 function errorResponse(message: string, status: number) {
   return NextResponse.json<ApiErrorResponseBody>({ error: message }, { status });
 }
 
-function createDemoAnalysis(analysis: MeetingAnalysisResult): MeetingAnalysisResult {
+function createSampleAnalysis(analysis: MeetingAnalysisResult): MeetingAnalysisResult {
   const title = analysis.title.trim().startsWith("[样例]")
     ? analysis.title
     : `[样例] ${analysis.title}`;
@@ -34,8 +34,8 @@ function createDemoAnalysis(analysis: MeetingAnalysisResult): MeetingAnalysisRes
 export async function POST(request: Request) {
   try {
     const rawBody = await request.json();
-    const { exampleId } = createDemoMeetingRequestSchema.parse(rawBody);
-    const example = getDemoMeetingExampleById(exampleId);
+    const { sampleId } = createSampleMeetingRequestSchema.parse(rawBody);
+    const example = getSampleMeetingExampleById(sampleId);
 
     if (!example) {
       return errorResponse("未找到对应的样例会议。", 404);
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
     const meeting = await createMeetingRecord({
       transcript: example.transcript,
-      analysis: createDemoAnalysis(example.analysis)
+      analysis: createSampleAnalysis(example.analysis)
     });
 
     return NextResponse.json<CreateMeetingResponseBody>(
