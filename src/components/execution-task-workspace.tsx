@@ -7,6 +7,7 @@ import {
   CalendarClock,
   CheckCircle2,
   CheckCheck,
+  ClipboardCopy,
   ExternalLink,
   Filter,
   KanbanSquare,
@@ -37,6 +38,8 @@ import {
   getActionItemExecutionState,
   normalizeActionItemDueDate
 } from "@/lib/action-item-execution";
+import { copyTextToClipboard } from "@/lib/meeting-copy";
+import { formatExecutionTaskReminderForCopy } from "@/lib/task-reminder-copy";
 import type {
   ActionItemResponseBody,
   ActionItemUpdateRequestBody,
@@ -178,6 +181,7 @@ export default function ExecutionTaskWorkspace({
   const [executionFilter, setExecutionFilter] = useState<ExecutionStateFilter>("all");
   const [searchDraft, setSearchDraft] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [copiedReminderItemId, setCopiedReminderItemId] = useState<string | null>(null);
 
   const persistedItemById = useMemo(
     () => new Map(persistedItems.map((item) => [item.id, item] as const)),
@@ -263,6 +267,7 @@ export default function ExecutionTaskWorkspace({
   function updateLocalItem(itemId: string, updater: (item: ExecutionTaskItem) => ExecutionTaskItem) {
     setExpandedItemId(itemId);
     setItems((currentItems) => currentItems.map((item) => (item.id === itemId ? updater(item) : item)));
+    setCopiedReminderItemId((currentId) => (currentId === itemId ? null : currentId));
     setFeedbackById((currentState) => ({
       ...currentState,
       [itemId]: undefined
@@ -277,6 +282,7 @@ export default function ExecutionTaskWorkspace({
     }
 
     setItems((currentItems) => currentItems.map((item) => (item.id === itemId ? persistedItem : item)));
+    setCopiedReminderItemId((currentId) => (currentId === itemId ? null : currentId));
     setFeedbackById((currentState) => ({
       ...currentState,
       [itemId]: undefined
@@ -467,6 +473,32 @@ export default function ExecutionTaskWorkspace({
       }));
     } finally {
       setSavingItemIds((currentIds) => currentIds.filter((currentId) => currentId !== item.id));
+    }
+  }
+
+  async function handleCopyReminder(item: ExecutionTaskItem) {
+    setExpandedItemId(item.id);
+    setPageFeedback(null);
+
+    try {
+      await copyTextToClipboard(formatExecutionTaskReminderForCopy(item));
+      setCopiedReminderItemId(item.id);
+      setFeedbackById((currentState) => ({
+        ...currentState,
+        [item.id]: {
+          type: "success",
+          message: "已复制任务跟进提醒，可直接粘贴到群聊或协作文档。"
+        }
+      }));
+    } catch {
+      setCopiedReminderItemId(null);
+      setFeedbackById((currentState) => ({
+        ...currentState,
+        [item.id]: {
+          type: "error",
+          message: "复制任务跟进提醒失败，请稍后重试。"
+        }
+      }));
     }
   }
 
@@ -744,6 +776,18 @@ export default function ExecutionTaskWorkspace({
                       查看来源会议：{displayValue(selectedItem.meetingTitle, "未命名会议")}
                       <ExternalLink className="h-4 w-4" />
                     </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyReminder(selectedItem)}
+                      className="mt-3 ml-0 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-meetflow-teal hover:text-meetflow-teal sm:ml-2"
+                    >
+                      {copiedReminderItemId === selectedItem.id ? (
+                        <CheckCheck className="h-4 w-4" />
+                      ) : (
+                        <ClipboardCopy className="h-4 w-4" />
+                      )}
+                      {copiedReminderItemId === selectedItem.id ? "已复制提醒" : "复制跟进提醒"}
+                    </button>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
