@@ -116,7 +116,7 @@ export default function ExecutionLoopPreview({
 
       {items.length === 0 ? (
         <div className="mt-6 rounded-[24px] border border-dashed border-slate-300 bg-slate-50/80 p-6 text-sm leading-7 text-slate-500">
-          当前没有历史未完成任务。你可以在首页使用“一键稳定生成”快速创建一条完整会议，或进入新建会议页走真实 AI 分析流程；后续行动项会自动进入历史待办页继续跟进。
+          当前没有历史未完成任务。你可以在首页创建一条样例会议，或进入新建会议页走真实 AI 分析流程；后续行动项会自动进入历史待办页继续跟进。
         </div>
       ) : (
         <div className="mt-6 space-y-3">

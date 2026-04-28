@@ -56,7 +56,7 @@ export default function DemoExperiencePanel() {
         | null;
 
       if (!response.ok || !payload || !("meeting" in payload)) {
-        const message = payload && "error" in payload ? payload.error : "稳定演示生成失败，请稍后重试。";
+        const message = payload && "error" in payload ? payload.error : "样例会议创建失败，请稍后重试。";
         setError(message);
         return;
       }
@@ -64,7 +64,7 @@ export default function DemoExperiencePanel() {
       router.push(`/meetings/${payload.meeting.id}`);
       router.refresh();
     } catch {
-      setError("生成稳定演示会议时出现异常，请稍后重试。");
+      setError("创建样例会议时出现异常，请稍后重试。");
     } finally {
       setIsGenerating(false);
     }
@@ -76,13 +76,13 @@ export default function DemoExperiencePanel() {
         <div className="border-b border-slate-200 bg-slate-950 p-6 text-white md:p-7 xl:border-b-0 xl:border-r">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">
             <PlayCircle className="h-3.5 w-3.5 text-meetflow-teal" />
-            30 秒体验路径
+            快速体验路径
           </div>
           <h2 className="mt-4 font-display text-3xl font-bold md:text-[2.1rem]">
             一键跑通从会议到执行的完整闭环
           </h2>
           <p className="mt-3 text-sm leading-7 text-slate-300 md:text-base">
-            这里是给首次体验者准备的快捷入口。稳定演示会直接生成真实数据库记录，并自动跳转到会议详情页，方便快速查看核心能力。
+            这里提供一组内置业务样例，可以直接生成真实数据库记录并跳转到会议详情页，方便快速了解完整工作流。
           </p>
 
           <div className="mt-6 space-y-3">
@@ -102,13 +102,13 @@ export default function DemoExperiencePanel() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                稳定演示可用
+                样例数据可用
               </div>
               <h3 className="mt-4 font-display text-2xl font-bold text-slate-900">
                 选择一个场景，直接生成可查看的完整会议
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                真实 AI 流程仍在新建会议页；这个入口用于降低首次体验成本，也能避免外部 API 不稳定影响演示。
+                真实 AI 分析仍在新建会议页；这里用于快速创建样例记录，便于先熟悉会议详情、任务工作台和归档流程。
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
@@ -165,7 +165,7 @@ export default function DemoExperiencePanel() {
               className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-400"
             >
               {isGenerating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-              {isGenerating ? "正在生成..." : "一键稳定生成"}
+              {isGenerating ? "正在创建..." : "一键创建样例"}
               {!isGenerating ? <ArrowRight className="h-4 w-4" /> : null}
             </button>
           </div>

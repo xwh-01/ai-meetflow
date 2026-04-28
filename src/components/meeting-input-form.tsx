@@ -127,7 +127,7 @@ export default function MeetingInputForm() {
         | null;
 
       if (!response.ok || !payload || !("meeting" in payload)) {
-        const message = payload && "error" in payload ? payload.error : "当前无法生成稳定演示会议，请稍后重试。";
+        const message = payload && "error" in payload ? payload.error : "当前无法创建样例会议，请稍后重试。";
         setError(message);
         return;
       }
@@ -135,7 +135,7 @@ export default function MeetingInputForm() {
       setResult(payload.meeting);
       router.refresh();
     } catch {
-      setError("生成稳定演示会议时出现异常，请稍后重试。");
+      setError("创建样例会议时出现异常，请稍后重试。");
     } finally {
       setGeneratingDemoExampleId(null);
     }
@@ -260,7 +260,7 @@ export default function MeetingInputForm() {
                 {isTranscribing ? "正在转写..." : "转写音频"}
               </button>
             </div>
-            <p className="mt-3 text-xs text-slate-500">支持格式：mp3、wav、m4a。为了提升转写稳定性，建议比赛演示时优先使用 mp3 或 m4a。</p>
+            <p className="mt-3 text-xs text-slate-500">支持格式：mp3、wav、m4a。为了提升转写稳定性，建议优先使用 mp3 或 m4a。</p>
           </div>
 
           {audioHint ? <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800">{audioHint}</p> : null}
@@ -282,14 +282,14 @@ export default function MeetingInputForm() {
           <div className="rounded-[24px] border border-slate-200 bg-slate-50/80 p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-slate-900">示例会议与稳定演示模式</p>
+                <p className="text-sm font-semibold text-slate-900">示例会议与快速样例</p>
                 <p className="mt-1 text-sm leading-6 text-slate-600">
-                  “填充文本”会走真实 AI 分析流程；“稳定生成”会直接使用内置结构化结果落库，适合比赛现场网络或 API 不稳定时保底演示。
+                  “填充文本”会走真实 AI 分析流程；“创建样例”会直接使用内置结构化结果落库，适合快速体验完整产品流程。
                 </p>
               </div>
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                可离线保底
+                可快速体验
               </div>
             </div>
 
@@ -318,7 +318,7 @@ export default function MeetingInputForm() {
                       ) : (
                         <ShieldCheck className="h-3.5 w-3.5" />
                       )}
-                      {generatingDemoExampleId === example.id ? "生成中" : "稳定生成"}
+                      {generatingDemoExampleId === example.id ? "创建中" : "创建样例"}
                     </button>
                   </div>
                 </article>
@@ -335,7 +335,7 @@ export default function MeetingInputForm() {
                 setError("");
                 setResult(null);
               }}
-              placeholder="示例：小王：我们决定下周五上线 Beta 版本。小李：我会在周三前更新落地页。小陈：我会在周四前准备演示 PPT。"
+              placeholder="示例：小王：我们决定下周五上线 Beta 版本。小李：我会在周三前更新落地页。小陈：我会在周四前整理上线检查清单。"
               rows={16}
               className="min-h-[320px] w-full rounded-[24px] border-0 bg-transparent px-4 py-4 text-sm leading-7 text-slate-800 outline-none placeholder:text-slate-400"
             />

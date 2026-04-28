@@ -50,7 +50,7 @@ export function getAudioUploadRecommendation(file: AudioFileValidationInput): st
   const isWavFile = lowerName.endsWith(".wav") || ["audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave"].includes(file.type);
 
   if (isWavFile) {
-    return "检测到 wav 音频。wav 文件体积较大，比赛演示时建议优先转成 mp3 或 m4a，再进行转写会更稳定。";
+    return "检测到 wav 音频。wav 文件体积较大，建议优先转成 mp3 或 m4a，再进行转写会更稳定。";
   }
 
   if (file.size >= RECOMMENDED_COMPRESSED_AUDIO_BYTES) {

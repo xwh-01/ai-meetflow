@@ -19,7 +19,7 @@ export default async function HistoryPage() {
           <div>
             <h1 className="font-display text-3xl font-bold text-meetflow-navy md:text-4xl">历史会议</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-              这里会按时间从新到旧展示所有已保存的会议结果。现在支持快速搜索和安全删除，方便比赛现场切换记录，也方便后续整理演示数据。
+              这里会按时间从新到旧展示所有已保存的会议结果。你可以快速搜索、查看详情或清理不再需要的会议记录。
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">

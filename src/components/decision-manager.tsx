@@ -395,7 +395,7 @@ export default function DecisionManager({
               setCreateFeedback(null);
             }}
             rows={4}
-            placeholder="例如：确认演示版本以 Web 端为主，本周先完成摘要、任务和执行闭环功能。"
+            placeholder="例如：确认当前版本以 Web 端为主，本周先完成摘要、任务和执行闭环功能。"
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm leading-7 text-slate-800 outline-none transition focus:border-meetflow-teal"
           />
           {createFeedback ? (

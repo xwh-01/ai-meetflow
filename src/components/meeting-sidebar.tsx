@@ -22,7 +22,7 @@ export default async function MeetingSidebar() {
     <aside className="rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.08)] backdrop-blur-sm md:p-5">
       <div className="mb-5 border-b border-slate-200/80 pb-4">
         <p className="font-display text-2xl font-bold text-meetflow-navy">MeetFlow</p>
-        <p className="mt-1 text-xs text-slate-500">AI 会议助手演示版</p>
+        <p className="mt-1 text-xs text-slate-500">AI 会议执行工作台</p>
       </div>
 
       <div className="space-y-2">
@@ -68,7 +68,7 @@ export default async function MeetingSidebar() {
         <div className="space-y-2">
           {meetings.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white/65 p-3 text-xs text-slate-500">
-              还没有会议记录。可以回到项目首页一键稳定生成，或进入新建会议页走真实 AI 流程。
+              还没有会议记录。可以回到首页创建样例会议，或进入新建会议页走真实 AI 流程。
             </div>
           ) : (
             meetings.map((meeting) => (

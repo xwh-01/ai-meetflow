@@ -33,12 +33,12 @@ function getRuntimeStatusItems(): StatusItem[] {
         ? "DeepSeek API Key 已配置，系统会自动忽略误粘贴的前缀。"
         : deepSeekKeyStatus === "invalid"
           ? "DEEPSEEK_API_KEY 格式不正确，请填写 sk- 开头密钥。"
-          : "未配置 DEEPSEEK_API_KEY，可先使用稳定演示。";
+          : "未配置 DEEPSEEK_API_KEY，可先使用样例创建。";
 
   return [
     {
-      label: "稳定演示",
-      description: "无需外部 AI 服务，可直接生成可落库样例。",
+      label: "样例创建",
+      description: "无需外部 AI 服务，可直接创建可落库样例。",
       isReady: true,
       icon: ShieldCheck
     },
@@ -77,7 +77,7 @@ export default function SystemStatusPanel() {
           </div>
           <h2 className="mt-3 font-display text-2xl font-bold text-slate-900">先确认哪些能力当前可用</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-            这里只显示配置状态，不会暴露任何密钥。稳定演示始终可用，真实 AI 分析和音频转写则取决于本地环境变量。
+            这里只显示配置状态，不会暴露任何密钥。样例创建始终可用，真实 AI 分析和音频转写则取决于本地环境变量。
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">

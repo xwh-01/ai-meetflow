@@ -52,7 +52,7 @@ export default function EfficiencyAnalysisCard(props: EfficiencyAnalysisCardProp
           </div>
           <h3 className="mt-3 font-display text-2xl font-bold text-slate-900">AI 帮你节省了多少整理时间</h3>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-            基于原始会议文本长度、识别出的关键决策数量和待办事项数量做演示估算，用于突出 MeetFlow 在会议整理效率上的提升效果。
+            基于原始会议文本长度、识别出的关键决策数量和待办事项数量做估算，帮助你直观看到会议整理环节节省的时间。
           </p>
         </div>
       </div>
@@ -70,7 +70,7 @@ export default function EfficiencyAnalysisCard(props: EfficiencyAnalysisCardProp
       </div>
 
       <p className="mt-4 text-xs leading-6 text-slate-500">
-        估算规则：每约 240 字会议内容、每条关键决策和每条待办事项都需要额外人工整理时间，系统按此进行简化估算，仅用于比赛演示场景。
+        估算规则：每约 240 字会议内容、每条关键决策和每条待办事项都需要额外人工整理时间，系统按此进行简化估算，适合作为团队复盘时的参考指标。
       </p>
     </section>
   );

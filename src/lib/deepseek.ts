@@ -56,7 +56,7 @@ function readDeepSeekApiKey(): string {
   const status = getDeepSeekApiKeyStatus(rawValue);
 
   if (status === "missing") {
-    throw new DeepSeekConfigError("服务器尚未配置 DEEPSEEK_API_KEY，可先使用稳定演示模式。");
+    throw new DeepSeekConfigError("服务器尚未配置 DEEPSEEK_API_KEY，可先使用样例创建。");
   }
 
   if (status === "invalid") {

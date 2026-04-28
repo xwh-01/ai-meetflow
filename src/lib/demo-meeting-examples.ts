@@ -50,16 +50,16 @@ export const demoMeetingExamples: DemoMeetingExample[] = [
   },
   {
     id: "student-team-discussion",
-    title: "学生小组作业讨论",
-    description: "课程展示分工、资料整理和答辩准备",
+    title: "课程项目推进讨论",
+    description: "课程项目分工、资料整理和交付安排",
     transcript: `林雨：老师要求我们下周四提交课程项目汇报材料，今天先把分工和时间定下来。
 周凯：我建议展示部分按“问题背景、系统设计、实现效果、总结反思”四个模块来讲，这样结构比较清楚。
 赵晴：同意，这样也方便我们分头准备内容。
 林雨：那先确定下来，汇报结构就按周凯刚才提的四部分执行。
-周凯：我负责“系统设计”和演示流程，周一晚上前给大家初稿。
+周凯：我负责“系统设计说明”和操作流程，周一晚上前给大家初稿。
 赵晴：我负责“问题背景”和“总结反思”，周二中午前发到群里。
 陈博：我来整理界面截图和测试结果，并且把代码仓库的 README 再完善一下，周二晚上前完成。
-林雨：答辩 PPT 由我统一整合，等大家内容都交齐后，我在周三晚上前输出最终版。
+林雨：项目汇报材料由我统一整合，等大家内容都交齐后，我在周三晚上前输出最终版。
 赵晴：另外我们需要提前彩排一次，不然时间可能控制不好。
 林雨：这个也定一下，周三晚自习后全组线上彩排一次，大家都要到。`,
     analysis: {
@@ -72,7 +72,7 @@ export const demoMeetingExamples: DemoMeetingExample[] = [
       ],
       actionItems: [
         {
-          task: "完成系统设计和演示流程初稿。",
+          task: "完成系统设计说明和操作流程初稿。",
           owner: "周凯",
           dueDate: "周一晚上前"
         },
@@ -87,7 +87,7 @@ export const demoMeetingExamples: DemoMeetingExample[] = [
           dueDate: "周二晚上前"
         },
         {
-          task: "整合答辩 PPT 并输出最终版。",
+          task: "整合项目汇报材料并输出最终版。",
           owner: "林雨",
           dueDate: "周三晚上前"
         }

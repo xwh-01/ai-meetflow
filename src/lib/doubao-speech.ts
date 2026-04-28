@@ -3,7 +3,7 @@
 const DEFAULT_DOUBAO_SPEECH_URL = "https://openspeech.bytedance.com/api/v3/auc/bigmodel/recognize/flash";
 const DEFAULT_DOUBAO_SPEECH_RESOURCE_ID = "volc.bigasr.auc_turbo";
 const DEFAULT_DOUBAO_SPEECH_MODEL = "bigmodel";
-const DEFAULT_DOUBAO_SPEECH_UID = "meetflow-demo";
+const DEFAULT_DOUBAO_SPEECH_UID = "meetflow-user";
 
 export const MISSING_DOUBAO_SPEECH_CONFIG_MESSAGE = "DOUBAO_SPEECH credentials are not configured.";
 

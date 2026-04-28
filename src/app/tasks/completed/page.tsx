@@ -23,7 +23,7 @@ export default async function CompletedTasksPage() {
             </div>
             <h1 className="mt-4 font-display text-3xl font-bold text-meetflow-navy md:text-4xl">查看已完成事项沉淀</h1>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 md:text-base">
-              MeetFlow 不只记录会议总结，也保留执行结果。这里集中沉淀已经完成的任务，方便你回看来源会议、展示推进成果，并为答辩或阶段复盘整理证据。
+              MeetFlow 不只记录会议总结，也保留执行结果。这里集中沉淀已经完成的任务，方便你回看来源会议、展示推进成果，并为阶段复盘整理证据。
             </p>
           </div>
 

@@ -21,9 +21,9 @@ function errorResponse(message: string, status: number) {
 }
 
 function createDemoAnalysis(analysis: MeetingAnalysisResult): MeetingAnalysisResult {
-  const title = analysis.title.trim().startsWith("[演示]")
+  const title = analysis.title.trim().startsWith("[样例]")
     ? analysis.title
-    : `[演示] ${analysis.title}`;
+    : `[样例] ${analysis.title}`;
 
   return {
     ...analysis,
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     const example = getDemoMeetingExampleById(exampleId);
 
     if (!example) {
-      return errorResponse("未找到对应的演示样例。", 404);
+      return errorResponse("未找到对应的样例会议。", 404);
     }
 
     const meeting = await createMeetingRecord({
@@ -58,9 +58,9 @@ export async function POST(request: Request) {
     }
 
     if (error instanceof z.ZodError) {
-      return errorResponse("请选择一个有效的演示样例。", 400);
+      return errorResponse("请选择一个有效的样例会议。", 400);
     }
 
-    return errorResponse("生成演示会议失败，请稍后重试。", 500);
+    return errorResponse("创建样例会议失败，请稍后重试。", 500);
   }
 }

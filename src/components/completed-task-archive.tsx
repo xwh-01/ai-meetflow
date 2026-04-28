@@ -175,7 +175,7 @@ export default function CompletedTaskArchive({ items }: CompletedTaskArchiveProp
         </div>
         <h2 className="mt-4 text-xl font-semibold text-slate-900">暂时还没有已完成任务归档</h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">
-          当历史待办被标记为已完成后，它们会从执行工作台移出，并沉淀到这里，方便你回看推进成果、准备答辩材料或做阶段复盘。
+          当历史待办被标记为已完成后，它们会从执行工作台移出，并沉淀到这里，方便你回看推进成果或做阶段复盘。
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -307,7 +307,7 @@ export default function CompletedTaskArchive({ items }: CompletedTaskArchiveProp
                     </span>
                   </div>
                   <p className="mt-3 text-sm leading-6 text-slate-600">
-                    这一组展示同一场会议中已经闭环完成的事项，适合在答辩时直接说明“这次会议最终落实了哪些执行结果”。
+                    这一组展示同一场会议中已经闭环完成的事项，便于回看“这次会议最终落实了哪些执行结果”。
                   </p>
                 </div>
 

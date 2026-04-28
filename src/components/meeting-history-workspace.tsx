@@ -193,7 +193,7 @@ export default function MeetingHistoryWorkspace({ initialMeetings }: MeetingHist
 
       {meetings.length === 0 ? (
         <div className="rounded-[28px] border border-dashed border-slate-300 bg-white/70 p-8 text-sm leading-7 text-slate-600">
-          还没有会议记录。建议先回到项目首页使用“一键稳定生成”体验完整闭环，或者前往新建会议页粘贴真实会议文本生成第一条记录。
+          还没有会议记录。建议先回到首页创建一条样例会议，或者前往新建会议页粘贴真实会议文本生成第一条记录。
         </div>
       ) : filteredMeetings.length === 0 ? (
         <div className="rounded-[28px] border border-dashed border-slate-300 bg-white/70 p-8 text-sm leading-7 text-slate-600">

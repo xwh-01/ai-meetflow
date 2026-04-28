@@ -17,7 +17,7 @@ const displayFont = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "MeetFlow | AI 会议助手",
-  description: "MeetFlow 可以把会议文本或音频整理成摘要、关键决策和行动项，并保存历史记录供演示与导出。"
+  description: "MeetFlow 可以把会议文本或音频整理成摘要、关键决策和行动项，并将后续任务纳入持续跟进。"
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

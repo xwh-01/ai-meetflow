@@ -27,7 +27,7 @@ const featureCards = [
   },
   {
     title: "文本与音频双入口",
-    description: "支持粘贴 transcript，也支持上传音频后先转写再分析，适配不同演示场景。",
+    description: "支持粘贴 transcript，也支持上传音频后先转写再分析，适配不同会议来源。",
     icon: FileAudio2
   },
   {
@@ -106,13 +106,13 @@ export default async function HomePage() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
               <ShieldCheck className="h-3.5 w-3.5 text-meetflow-teal" />
-              比赛演示入口
+              会议效率工作台
             </div>
             <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-meetflow-navy md:text-5xl lg:text-[3.5rem]">
               MeetFlow
             </h1>
             <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700 md:text-xl">
-              把会议内容从“记录”转化为“可执行结果”的 AI 会议助手。它不只生成摘要，还支持人工修正、历史待办、完成归档和效率分析，适合学校比赛展示完整产品闭环。
+              把会议内容从“记录”转化为“可执行结果”的 AI 会议助手。它不只生成摘要，还支持人工修正、历史待办、完成归档和效率分析，让每次会议都能继续推进。
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -179,7 +179,7 @@ export default async function HomePage() {
             </div>
             <h2 className="mt-3 font-display text-2xl font-bold text-slate-900">按使用场景拆分页面，避免首页信息过载</h2>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-              首页现在只负责说明价值和提供入口；新建会议、历史会议、任务执行和完成归档分别进入独立页面，演示路径会更清楚。
+              首页保留关键状态和入口；新建会议、历史会议、任务执行和完成归档分别进入独立页面，日常使用时更容易定位当前工作。
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
@@ -220,11 +220,11 @@ export default async function HomePage() {
         <article className="rounded-[32px] border border-slate-200 bg-white/88 p-5 shadow-sm md:p-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
             <PencilLine className="h-3.5 w-3.5 text-meetflow-coral" />
-            答辩讲法
+            产品逻辑
           </div>
           <h2 className="mt-4 font-display text-2xl font-bold text-slate-900">不是单次总结，而是会议执行闭环</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            比赛展示时可以按“输入会议内容、AI 生成纪要、人工修正、行动项进入待办、完成后归档”的路径讲解。这个叙事比单纯做会议摘要更有产品完成度。
+            MeetFlow 的重点不是生成一份孤立纪要，而是把输入、结构化整理、人工确认、任务推进和完成归档串成一条可持续使用的工作流。
           </p>
         </article>
 
